@@ -1,0 +1,32 @@
+# Dependencies & virtualenvs
+node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build & test artifacts
+frontend/dist/
+.pytest_cache/
+test-results/
+playwright-report/
+
+# Local databases & runtime files
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+backend/exports/
+uploads/
+exports/
+
+# Environment & secrets
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
