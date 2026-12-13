@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.db
+*.sqlite
+uploads
+exports
+.env
+.pytest_cache
+tests
