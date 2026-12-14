@@ -172,9 +172,30 @@ def test_vastu_evaluation():
 
 
 def test_dxf_pdf_glb_exports():
+    import ezdxf
+
     m = _sample_compliant_model()
     dxf_b = export_dxf_bytes(m)
     assert b"SECTION" in dxf_b and b"A-WALL" in dxf_b
+
+    doc = ezdxf.read(io.StringIO(dxf_b.decode("utf-8")))
+    texts = [e.dxf.text for e in doc.modelspace().query("TEXT")]
+    joined = "\n".join(texts)
+    for expected in (
+        "FRONT ELEVATION.",
+        '%%USECTION "A-B"',
+        "%%UFOUNDATION DETAILS",
+        "%%UKEY PLAN",
+        "%%UPRO. GROUND FLOOR PLAN.",
+        "%%UAREA STATEMENT",
+        "%%UJOINERY DETAILS",
+        "%%UCOLOUR INDEX",
+        "SPECIFICATIONS:",
+        "PLAN SEPTIC TANK",
+        "R.W.H. PIT",
+    ):
+        assert expected in joined, f"Missing expected TN approval sheet section: {expected}"
+    assert "_PlotBoundary" in doc.layers and "_PropBldg" in doc.layers
 
     pdf_b = export_pdf_bytes(m, sheet_size="A3")
     assert pdf_b.startswith(b"%PDF")
